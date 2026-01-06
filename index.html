@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petal 🌸</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+
+  <h1>Petal 🌸</h1>
+  <p class="subtitle">Your cozy self-care app</p>
+
+  <!-- NAVIGATION -->
+  <div class="nav">
+    <button onclick="showPage('home')">🌸 Home</button>
+    <button onclick="showPage('journal')">📓 Journal</button>
+    <button onclick="showPage('gratitude')">💌 Gratitude</button>
+    <button onclick="showPage('moodGraph')">📈 Mood Graph</button>
+    <button onclick="showPage('streak')">🌼 Streak</button>
+    <button onclick="showPage('bunnyHelper')">🐰 Bunny Helper</button>
+    <button onclick="showPage('premium')">🌟 Premium</button>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div id="home" class="page">
+    <p class="subtitle">How do you feel today?</p>
+    <div class="moods">
+      <button onclick="setMood(1)">🥀</button>
+      <button onclick="setMood(2)">🌱</button>
+      <button onclick="setMood(3)">🌷</button>
+      <button onclick="setMood(4)">🌸</button>
+      <button onclick="setMood(5)">🌼</button>
+    </div>
+
+    <h2>Today’s Habits</h2>
+    <div class="habits">
+      <label><input type="checkbox" onchange="saveHabits()"> Drink water</label>
+      <label><input type="checkbox" onchange="saveHabits()"> Go outside</label>
+      <label><input type="checkbox" onchange="saveHabits()"> Be kind to myself</label>
+    </div>
+
+    <div class="flower-area">
+      <div id="flower">🌱</div>
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <!-- JOURNAL -->
+  <div id="journal" class="page hidden">
+    <h2>My Cozy Journal 📓</h2>
+    <textarea id="journalEntry" placeholder="Today felt like…"></textarea>
+    <p class="save-text">✨ saved automatically ✨</p>
+  </div>
+
+  <!-- GRATITUDE -->
+  <div id="gratitude" class="page hidden">
+    <h2>Gratitude 🌸</h2>
+    <textarea id="gratitude1" placeholder="1."></textarea>
+    <textarea id="gratitude2" placeholder="2."></textarea>
+    <textarea id="gratitude3" placeholder="3."></textarea>
+    <p class="save-text">✨ saved automatically ✨</p>
+  </div>
+
+  <!-- MOOD GRAPH -->
+  <div id="moodGraph" class="page hidden">
+    <h2>Mood Graph 📈</h2>
+    <div id="graph"></div>
+  </div>
+
+  <!-- HABIT STREAK -->
+  <div id="streak" class="page hidden">
+    <h2>Habit Streak 🌼</h2>
+    <div id="streakFlower">🌱</div>
+    <p id="streakMessage">Keep going! 💖</p>
+  </div>
+
+  <!-- BUNNY HELPER -->
+  <div id="bunnyHelper" class="page hidden">
+    <h2>🐰 Bunny Helper</h2>
+    <div class="bunny-container">
+      <img src="bunny.png" alt="Cute Bunny" id="bunnyImage" style="width:150px;" onerror="this.style.display='none'">
+      <p id="bunnyEmoji" style="font-size:120px;">🐇</p>
+    </div>
+    <p id="bunnyMessage">Tap the button to see your first task!</p>
+    <div class="bunny-buttons">
+      <button id="bunnyButton">🎀 Next Task</button>
+      <button id="completeButton">✅ I did it!</button>
+    </div>
+    <canvas id="bunnyConfetti"></canvas>
+  </div>
+
+  <!-- PREMIUM -->
+  <div id="premium" class="page hidden">
+    <h2>🌟 Premium Petal</h2>
+    <p class="subtitle">Unlock extra cute features and support the app!</p>
+    <ul>
+      <li>✨ Special bunny animations</li>
+      <li>🌸 Extra flowers and stickers</li>
+      <li>📓 Extra journal templates</li>
+    </ul>
+    <p>Support Petal by unlocking Premium:</p>
+    <button id="supportButton">💖 Unlock Premium ($2)</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
